@@ -1,3 +1,28 @@
+# ⚠️ 仓库已迁移
+
+本仓库的功能已合并到 **[daily-messenger](https://github.com/nousresearch/daily-messenger)**。
+
+## 迁移对照
+
+| 旧入口 | 新入口 |
+|--------|--------|
+| `python scripts/fetch_tushare.py` | `uv run marketops tushare daily-refresh` |
+| `python scripts/backfill.py` | `uv run marketops tushare stock-st backfill` |
+| `python scripts/check_stock_st_zero.py` | `uv run marketops tushare stock-st check-zero` |
+| `scripts/index_weight_utils.py` | `src/tushare_jobs/index_weight_daily.py` |
+| `scripts/fetch_tushare.py` (stock_st) | `src/tushare_jobs/stock_st.py` |
+| `scripts/fetch_tushare.py` (index_weight) | `src/tushare_jobs/index_weight.py` |
+| 邮件通知 `send_email()` | `src/ops_common/notify_email.py` |
+| GitHub Actions `tushare.yml` | `.github/workflows/tushare-daily.yml`（新仓库内） |
+
+数据输出路径从 `data/stock_st/`、`data/index_weight/` 变更为 `data/tushare/stock_st/`、`data/tushare/index_weight/`。
+
+所有测试已同步迁入 `tests/tushare_jobs/`。
+
+---
+
+以下是原仓库 README（仅供参考）：
+
 # Tushare 数据搬运（电子邮箱推送版）
 
 通过 GitHub Actions 定时拉取 Tushare 数据，存入仓库，顺手给你发一封带 CSV 附件的汇总邮件。
